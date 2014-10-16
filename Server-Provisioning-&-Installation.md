@@ -39,7 +39,7 @@ Git is a version control system. You'll need Git installed to clone postcodes.io
 
 ### <a name="nodejs"></a>Install node.js
 
-Postcodes.io is written in javascript and requires Node.js to run.  It's extremely performant if you're just interested in creating JSON HTTP services.
+Postcodes.io is written in javascript and requires Node.js to run.  It's extremely performant if you're just interested in creating JSON HTTP services like postcodes.io.
 
 `sudo apt-get update`
 
@@ -86,6 +86,10 @@ Postcodes.io is packaged with a script which will provision postgres with the ne
 
 `npm run setup`
 
+At the start of the setup process, you will be prompted to enter your Postgres user created earlier (i.e. <your_username>).
+
+If your user credentials are accepted, the script will proceed to download and load the database. This could take up to 5 minutes.
+
 ### <a name="run"></a>Run the App
 
 The following command will run the app on Port 8000 (by default)
@@ -96,9 +100,9 @@ You can run a quick test to see it working using curl
 
 `curl localhost:8000/postcodes/NR305NR`
 
-When running in production, we strongly advise using a process manager. A process manager will easily allow you to run the server in the background and will automatically restart the server if it dies. We like [pm2]. To install and run postcodes.io with pm2, follow these instructions.
+When running in production, we strongly advise using a process manager. A process manager will easily allow you to run the server as a background process and will automatically restart the server if it dies. We like [pm2]. To install and run postcodes.io with pm2, follow these instructions.
 
-`npm install -g pm2`
+`sudo npm install pm2 -g --unsafe-perm`
 
 `pm2 start server.js`
 
@@ -108,4 +112,4 @@ You can restart the server with `pm2 restart all`
 
 ### <a name="expose"></a>Exposing your server over a network or the web
 
-If you'll be running postcodes.io in a trusted network, our vie
+If you'll be running postcodes.io in a trusted network
