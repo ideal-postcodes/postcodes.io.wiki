@@ -185,9 +185,5 @@ http {
 
 ```
 
-And finally restart nginx with `sudo service nginx restart`
-
-You should now be able to query your API server over the internet.
-
-
+And finally restart nginx with `sudo service nginx restart` and make sure your app is already running and listening on port 8000. You should now be able to query your API server over the internet.
 
