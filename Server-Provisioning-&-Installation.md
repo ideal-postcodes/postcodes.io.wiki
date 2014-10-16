@@ -100,7 +100,7 @@ You can run a quick test to see it working using curl
 
 `curl localhost:8000/postcodes/NR305NR`
 
-When running in production, we strongly advise using a process manager. A process manager will easily allow you to run the server as a background process and will automatically restart the server if it dies. We like [pm2]. To install and run postcodes.io with pm2, follow these instructions.
+When running in production, we strongly advise using a process manager. A process manager will easily allow you to run the server as a background process and will automatically restart the server if it dies. We're fans of [pm2](https://github.com/Unitech/pm2). To install and run postcodes.io with pm2, follow these instructions.
 
 `sudo npm install pm2 -g --unsafe-perm`
 
@@ -112,4 +112,78 @@ You can restart the server with `pm2 restart all`
 
 ### <a name="expose"></a>Exposing your server over a network or the web
 
-If you'll be running postcodes.io in a trusted network
+By default, postcodes.io will run on port 8000. As long as port 8000 is not blocked by your firewall, you can immediately access your API with http://<your_server_ip>:8000/
+
+To run on a different port (like port 80), you'll need to modify the port number under the "development" configuration in `config/config.js`. To do that locally,
+
+`nano config/config.js`
+
+If you'll be running your postcodes.io clone on a trusted network, our view is that it will be fine just to expose your app on whichever port you choose.
+
+Since node.js isn't really designed to be a web server, we strongly recommend using a genuine webserver like [nginx](http://nginx.org/) to pass requests to your app as a reverse proxy. For example, nginx can listen on port 80 and forward requests to the postcodes.io app on port 8000. Below is a quick and dirty way to setup nginx to do that.
+
+Install nginx:
+
+`sudo apt-get update`
+
+`sudo apt-get install nginx`
+
+Configure nginx to be a reverse proxy. The following bare-bones configuration file `/etc/nginx/nginx.conf` using `sudo nano /etc/nginx/nginx.conf` should suffice. Be sure to swap <SERVER_IP> and <YOUR_USERNAME> with the IP address of your server and your unix username respectively.
+
+```
+user www-data;
+worker_processes 4;
+pid /run/nginx.pid;
+
+events {
+	worker_connections 768;
+}
+
+http {
+
+	sendfile on;
+	tcp_nopush on;
+	tcp_nodelay on;
+	keepalive_timeout 65;
+	types_hash_max_size 2048;
+
+	include /etc/nginx/mime.types;
+	default_type application/octet-stream;
+
+	access_log /var/log/nginx/access.log;
+	error_log /var/log/nginx/error.log;
+
+	gzip on;
+	gzip_disable "msie6";
+
+	include /etc/nginx/conf.d/*.conf;
+	
+	upstream api_server {
+		server 127.0.0.1:8000;
+	}
+
+	server {
+		listen 80;
+		listen [::]:80;
+		server_name <YOUR_SERVER_IP>;
+
+		location / {
+			proxy_set_header X-Real-IP $remote_addr;
+			proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+			proxy_set_header Host $http_host;
+			proxy_set_header X-NginX-Proxy true;
+			proxy_pass http://api_server/;
+			proxy_redirect off;
+		}
+		location ~ ^/(images/|css/|js/|favicon.ico) {
+			root /home/<YOUR_USERNAME>/postcodes.io/public;
+			access_log off;
+		}
+	}
+}
+
+
+```
+
+
+
