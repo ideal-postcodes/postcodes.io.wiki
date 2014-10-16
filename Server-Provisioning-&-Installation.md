@@ -9,7 +9,7 @@ There are scenarios where postcodes.io falls short. Among some of the limitation
 - You want to avoid the latency of requesting data over the web
 - You want firm guarantees about the availability of postcodes.io
 
-Fortunately hosting a clone or fork of postcodes.io is fairly straightforward and very cheap on a virtual machine. This wiki page will provide end-to-end instructions on hosting your own copy on a new virtual machine using Ubuntu 14.04. If you've already procured a clean VPS, these instructions should take 15-30minutes to finish.
+Hosting a clone or fork of postcodes.io is fairly straightforward and very cheap on a virtual machine. This wiki provides end-to-end instructions on hosting your own copy on Ubuntu 14.04. These instructions should not take more than half an hour to complete (I think).
 
 ## Installation Steps
 
