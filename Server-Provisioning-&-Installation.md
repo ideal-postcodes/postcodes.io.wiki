@@ -2,7 +2,7 @@
 
 ## Preamble
 
-Postcodes.io is a lightweight API server to query the UK's [free Postcode Directory](http://www.ons.gov.uk/ons/guide-method/geography/products/postcode-directories/-nspp-/index.html) for postcode and location data over HTTP. We're quite happy about how many developers it has helped and are very grateful for all the feedback received. We're also quite happy about how it's performed. Postcodes.io currently serves over a million requests every month and has a pretty good uptime record (99.99% at time of writing).
+Postcodes.io is a lightweight API server to query the UK's [free Postcode Directory](http://www.ons.gov.uk/ons/guide-method/geography/products/postcode-directories/-nspp-/index.html) for postcode and location data over HTTP. Postcodes.io currently serves over a million requests every month and has a pretty good uptime record (99.99% at time of writing).
 
 There are scenarios where postcodes.io falls short. Among some of the limitations are: 
 - Current limits are too low for expensive queries (such as bulk or range queries)
