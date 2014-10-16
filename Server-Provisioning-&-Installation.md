@@ -34,6 +34,7 @@ Before you start installing postcodes.io, please take a few minutes to secure yo
 Git is a version control system. You'll need Git installed to clone postcodes.io
 
 `sudo apt-get update`
+
 `sudo apt-get install git-core`
 
 ### <a name="nodejs"></a>Install node.js
@@ -41,9 +42,13 @@ Git is a version control system. You'll need Git installed to clone postcodes.io
 Postcodes.io is written in javascript and requires Node.js to run.  It's extremely performant if you're just interested in creating JSON HTTP services.
 
 `sudo apt-get update`
+
 `sudo apt-get install python-software-properties python g++ make`
+
 `sudo add-apt-repository ppa:chris-lea/node.js`
+
 `sudo apt-get update`
+
 `sudo apt-get install nodejs`
 
 ### <a name="postgres"></a>Install Postgresql & Postgis
@@ -51,13 +56,17 @@ Postcodes.io is written in javascript and requires Node.js to run.  It's extreme
 Postgresql is a popular open-source RDBMS. We need the Postgis extension to allow for geolocation queries.
 
 `sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt trusty-pgdg main" >> /etc/apt/sources.list'`
+
 `wget --quiet -O - http://apt.postgresql.org/pub/repos/apt/ACCC4CF8.asc | sudo apt-key add -`
+
 `sudo apt-get update`
+
 `sudo apt-get install postgresql-9.3-postgis-2.1 pgadmin3 postgresql-contrib`
 
 The initial setup for postcodes.io requires a Postgresql user with "superuser" privileges. The following instructions will allow you to create a new superuser as postgres. Please fill in <your_username> with your  username.
 
 `sudo su postgres`
+
 `createuser <your_username> -s`
 `exit`
 
@@ -66,7 +75,9 @@ The initial setup for postcodes.io requires a Postgresql user with "superuser" p
 With Git installed, you can download a clone of postcodes.io into your home directory and install dependencies.
 
 `cd ~`
+
 `git clone https://github.com/ideal-postcodes/postcodes.io.git`
+
 `cd postcodes.io/ && npm install`
 
 ### <a name="database"></a>Provisioning your database and downloading postcode data
@@ -88,9 +99,11 @@ You can run a quick test to see it working using curl
 When running in production, we strongly advise using a process manager. A process manager will easily allow you to run the server in the background and will automatically restart the server if it dies. We like [pm2]. To install and run postcodes.io with pm2, follow these instructions.
 
 `npm install -g pm2`
+
 `pm2 start server.js`
 
 You can check on the server with `pm2 list`
+
 You can restart the server with `pm2 restart all`
 
 ### <a name="expose"></a>Exposing your server over a network or the web
