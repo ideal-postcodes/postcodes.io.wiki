@@ -21,7 +21,7 @@ Hosting a clone or fork of postcodes.io is fairly straightforward and very cheap
 - [Provisioning your database and downloading postcode data](#database)
 - [Exposing your server over a network or the web](#expose)
 
-### <a name="provisioning"></a>Server Provisioning
+### <a name="provisioning">Server Provisioning</a>
 
 For the purposes of this write-up we'll be installing Postcodes.io on an Ubuntu (14.04) VPS over SSH. The VPS requirements are quite low - a single core, 512MB machine would suffice.
 
@@ -29,7 +29,7 @@ If you're looking for reliable machines based in the UK, London: [Linode.com](ww
 
 Before installing postcodes.io, please take a few minutes to secure your VPS and to create a new (non-root) user with sudo privileges. Linode have an excellent guide [here](https://www.linode.com/docs/security/securing-your-server).
 
-### <a name="git"></a>Install git
+### <a name="git">Install git</a>
 
 Git is a version control system. You'll need Git installed to clone postcodes.io
 
@@ -41,7 +41,7 @@ sudo apt-get update
 sudo apt-get install git-core
 ```
 
-### <a name="nodejs"></a>Install node.js
+### <a name="nodejs">Install node.js</a>
 
 Postcodes.io is written in javascript and requires Node.js to run.  Node.js extremely performant if you're just interested in creating JSON HTTP services like postcodes.io.
 
@@ -65,7 +65,7 @@ sudo apt-get update
 sudo apt-get install nodejs
 ```
 
-### <a name="postgres"></a>Install Postgresql & Postgis
+### <a name="postgres">Install Postgresql & Postgis</a>
 
 Postgresql is a popular open-source RDBMS. We need the Postgis extension to allow for geolocation queries.
 
@@ -99,7 +99,7 @@ createuser <your_username> -s
 exit
 ```
 
-### <a name="cloning"></a>Cloning and configuring a local copy of Postcodes.io
+### <a name="cloning">Cloning and configuring a local copy of Postcodes.io</a>
 
 With Git installed, you can download a clone of postcodes.io into your home directory and install dependencies.
 
@@ -115,7 +115,7 @@ git clone https://github.com/ideal-postcodes/postcodes.io.git
 cd postcodes.io/ && npm install
 ```
 
-### <a name="database"></a>Provisioning your database and downloading postcode data
+### <a name="database">Provisioning your database and downloading postcode data</a>
 
 Postcodes.io is packaged with a script which will provision postgres with the necessary user, database and extensions. It will then download a hosted copy of our database and pipe it straight into Postgresql.
 
@@ -155,19 +155,19 @@ You can check on the server with `pm2 list`
 
 You can restart the server with `pm2 restart all`
 
-### <a name="expose"></a>Exposing your server over a network or the web
+### <a name="expose">Exposing your server over a network or the web</a>
 
-By default, postcodes.io will run on port 8000. As long as port 8000 is not blocked by your firewall, you can immediately access your API with http://<your_server_ip>:8000/
+By default, postcodes.io will run on port 8000. As long as port 8000 is not blocked by your firewall, you can immediately access your API with http://your_server_ip_address:8000/
 
-To run on a different port (like port 80), you'll need to modify the port number under the "development" configuration in `config/config.js`. To do that locally,
+To run on a different port (e.g. 80), you will need to modify the <code>PORT</code> under the "development" configuration object in `config/config.js`. To do that locally,
 
 ```
 nano config/config.js
 ```
 
-If you'll be running your postcodes.io clone on a trusted network, our view is that it will be fine just to expose your app on whichever port you choose.
+If you'll be running your postcodes.io clone on a trusted network, it should be fine just to expose your app on whichever port you choose.
 
-Since node.js isn't really designed to be a web server, we strongly recommend using a genuine webserver like [nginx](http://nginx.org/) to pass requests to your app as a reverse proxy. For example, nginx can listen on port 80 and forward requests to the postcodes.io app on port 8000. Below is a quick and dirty way to setup nginx to do that.
+If you'll be exposing your postcodes.io clone on the web, we strongly recommend using a webserver like [Nginx](http://nginx.org/) to pass requests to your app as a reverse proxy. I.e. Nginx will listen on port 80 and forward requests to the postcodes.io app on port 8000. Below is a quick and dirty way to configure Nginx to do that.
 
 Install nginx:
 
@@ -176,7 +176,11 @@ sudo apt-get update
 sudo apt-get install nginx
 ```
 
-Configure nginx to be a reverse proxy. The following bare-bones configuration file `/etc/nginx/nginx.conf` using `sudo nano /etc/nginx/nginx.conf` should suffice. Be sure to swap <SERVER_IP> and <YOUR_USERNAME> with the IP address of your server and your unix username respectively.
+Configure nginx to be a reverse proxy: 
+
+Edit `/etc/nginx/nginx.conf` to use the following bare-bones configuration file. 
+
+Swap <SERVER_IP> and <YOUR_USERNAME> with the IP address of your server and your unix username respectively.
 
 ```
 user www-data;
