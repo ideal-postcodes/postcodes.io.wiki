@@ -127,7 +127,7 @@ Postcodes.io is packaged with a script which will provision postgres with the ne
 npm run setup
 ```
 
-At the start of the setup process, you will be prompted to enter your Postgres user created earlier (i.e. <your_username>).
+At the start of the setup process, you will be prompted to enter your Postgres user created earlier (i.e. `<your_username>`).
 
 If your user credentials are accepted, the script will proceed to download and load the database. This could take up to 5 minutes.
 
@@ -184,7 +184,7 @@ Configure nginx to be a reverse proxy:
 
 Edit `/etc/nginx/nginx.conf` to use the following bare-bones configuration file. 
 
-Swap <SERVER_IP> and <YOUR_USERNAME> with the IP address of your server and your unix username respectively.
+Swap `<SERVER_IP>` and `<YOUR_USERNAME>` with the IP address of your server and your unix username respectively.
 
 ```
 user www-data;
