@@ -45,7 +45,7 @@ sudo apt-get install git-core
 
 ### <a name="nodejs">Install node.js</a>
 
-Postcodes.io is written in javascript and requires Node.js to run.  Node.js extremely performant if you're just interested in creating JSON HTTP services like postcodes.io.
+Postcodes.io requires Node.js to run. 
 
 ```
 sudo apt-get update
