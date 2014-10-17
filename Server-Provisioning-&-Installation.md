@@ -69,7 +69,9 @@ sudo apt-get install nodejs
 
 ### <a name="postgres">Install Postgresql & Postgis</a>
 
-Postgresql is a popular open-source RDBMS. We need the Postgis extension to allow for geolocation queries.
+Postcodes.io underlying datastore is Postgresql. We also need the Postgis extension to allow for geolocation queries.
+
+Please take care copying the instructions below as horizontal scrolling might cause you to cut off the ends.
 
 ```
 sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt trusty-pgdg main" >> /etc/apt/sources.list'
