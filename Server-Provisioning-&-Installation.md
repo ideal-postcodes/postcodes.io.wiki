@@ -2,24 +2,26 @@
 
 ## Preamble
 
-Postcodes.io is a lightweight API server to query the UK's [free Postcode Directory](http://www.ons.gov.uk/ons/guide-method/geography/products/postcode-directories/-nspp-/index.html) for postcode and location data over HTTP. Postcodes.io currently serves over a million requests every month and has a pretty good uptime record (99.99% at time of writing).
+Postcodes.io is a lightweight API server to query the UK's [free Postcode Directory](http://www.ons.gov.uk/ons/guide-method/geography/products/postcode-directories/-nspp-/index.html) over HTTP. Postcodes.io currently serves over a million requests every month and has a pretty good uptime record (99.99% at time of writing).
 
 There are scenarios where postcodes.io falls short. Among some of the limitations are: 
 - Current limits are too low for expensive queries (such as bulk or range queries)
 - You want to avoid the latency of requesting data over the web
 - You want firm guarantees about the availability of postcodes.io
 
-Hosting a clone or fork of postcodes.io is fairly straightforward and very cheap on a virtual machine. This wiki provides end-to-end instructions on hosting your own copy on Ubuntu 14.04. These instructions should not take more than half an hour to complete (I think).
+The aforementioned shortcomings (among others) can be overcome by hosting (and potentially modifying) your own clone of postcodes.io. Going down this route is actually fairly straightforward and very extremely cheap. 
 
-## Installation Steps
+This wiki provides end-to-end instructions on hosting your own postcodes.io clone on Ubuntu 14.04.
+
+## Installation Steps (<30 mins)
 
 - [Server Provisioning](#provisioning)
-- [Install git](#git)
-- [Install node.js](#nodejs)
-- [Install Postgres/Postgis](#postgres)
-- [Cloning and configuring a local copy of Postcodes.io](#cloning)
-- [Provisioning your database and downloading postcode data](#database)
-- [Exposing your server over a network or the web](#expose)
+- [Install git](#git) (1 min)
+- [Install node.js](#nodejs) (1 min)
+- [Install Postgres/Postgis](#postgres) (5 mins)
+- [Cloning and configuring a local copy of Postcodes.io](#cloning) (1 min)
+- [Provisioning your database and downloading postcode data](#database) (5-10 mins)
+- [Exposing your server over a network or the web](#expose) (5-10 mins)
 
 ### <a name="provisioning">Server Provisioning</a>
 
