@@ -61,11 +61,13 @@ Postcodes.io underlying datastore is Postgresql. We also need the Postgis extens
 
 Please take care copying the instructions below as horizontal scrolling might cause you to cut off the ends.
 
-For Ubuntu 14.04:
+For Ubuntu 14.04, you will need to update sources.list
 
 ```
 sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt trusty-pgdg main" >> /etc/apt/sources.list'
 ```
+
+Then proceed by importing the repository signing key and installing Postgres & Postgis
 
 ```
 wget --quiet -O - http://apt.postgresql.org/pub/repos/apt/ACCC4CF8.asc | sudo apt-key add -
