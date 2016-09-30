@@ -48,23 +48,11 @@ sudo apt-get install git-core
 Postcodes.io requires Node.js to run. 
 
 ```
-sudo apt-get update
+curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
 ```
 
 ```
-sudo apt-get install python-software-properties python g++ make
-```
-
-```
-sudo add-apt-repository ppa:chris-lea/node.js
-```
-
-```
-sudo apt-get update
-```
-
-```
-sudo apt-get install nodejs
+sudo apt-get install -y nodejs
 ```
 
 ### <a name="postgres">Install Postgresql & Postgis</a>
@@ -72,6 +60,8 @@ sudo apt-get install nodejs
 Postcodes.io underlying datastore is Postgresql. We also need the Postgis extension to allow for geolocation queries.
 
 Please take care copying the instructions below as horizontal scrolling might cause you to cut off the ends.
+
+For Ubuntu 14.04:
 
 ```
 sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt trusty-pgdg main" >> /etc/apt/sources.list'
@@ -86,7 +76,7 @@ sudo apt-get update
 ```
 
 ```
-sudo apt-get install postgresql-9.3-postgis-2.1 pgadmin3 postgresql-contrib
+sudo apt-get install -y postgresql-9.5-postgis-2.2 postgresql-contrib-9.5
 ```
 
 The initial setup for postcodes.io requires a Postgresql user with "superuser" privileges. The following instructions will allow you to create a new superuser as postgres. Please fill in <your_username> with your  username.
@@ -242,3 +232,17 @@ http {
 ```
 
 And finally restart nginx with `sudo service nginx restart` and make sure your app is already running and listening on port 8000. You should now be able to query your API server over the internet.
+
+## Troubleshooting
+
+### Broken dependencies for node 6.x
+
+iconv and bunyan-syslog may not work well on 6.x, consider installing newer versions manually with 
+
+```
+cd postcodes.io/
+npm install mcavage/node-bunyan-syslog
+npm install iconv@2.2.1 --save
+npm install
+```
+
