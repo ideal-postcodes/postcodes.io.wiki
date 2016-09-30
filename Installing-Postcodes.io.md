@@ -11,7 +11,7 @@ There are scenarios where postcodes.io falls short. Among some of the limitation
 
 The aforementioned shortcomings (among others) can be overcome by hosting (and potentially modifying) your own clone of postcodes.io. Going down this route is actually fairly straightforward and very extremely cheap. 
 
-This wiki provides end-to-end instructions on hosting your own postcodes.io clone on Ubuntu 14.04.
+This wiki provides end-to-end instructions on hosting your own postcodes.io clone on Ubuntu 14.04 (or greater).
 
 ## Installation Steps (<30 mins)
 
@@ -25,7 +25,7 @@ This wiki provides end-to-end instructions on hosting your own postcodes.io clon
 
 ### <a name="provisioning">Server Provisioning</a>
 
-For the purposes of this write-up we'll be installing Postcodes.io on an Ubuntu (14.04) VPS over SSH. The VPS requirements are quite low - a single core, 512MB machine would suffice.
+For the purposes of this write-up we'll be installing Postcodes.io on an Ubuntu VPS over SSH. The VPS requirements are quite low - a single core, 512MB machine would suffice.
 
 If you're looking for reliable machines based in the UK, London: [Linode.com](www.linode.com) and [DigitalOcean.com](www.digitalocean.com) are excellent.
 
