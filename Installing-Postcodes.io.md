@@ -23,7 +23,7 @@ This wiki provides end-to-end instructions on hosting your own postcodes.io clon
 - [Provisioning your database and downloading postcode data](#database) (5-10 mins)
 - [Exposing your server over a network or the web](#expose) (5-10 mins)
 
-### <a name="provisioning">Server Provisioning</a>
+### Server Provisioning<a name="provisioning"></a>
 
 For the purposes of this write-up we'll be installing Postcodes.io on an Ubuntu VPS over SSH. The VPS requirements are quite low - a single core, 512MB machine would suffice.
 
@@ -31,15 +31,10 @@ If you're looking for reliable machines based in the UK, London: [Linode.com](ww
 
 Before installing postcodes.io, please take a few minutes to secure your VPS and to create a new (non-root) user with sudo privileges. Linode have an excellent guide [here](https://www.linode.com/docs/security/securing-your-server).
 
-### <a name="git">Install git</a>
-
-Git is a version control system. You'll need Git installed to clone postcodes.io
+### Install git<a name="git"></a>
 
 ```
 sudo apt-get update
-```
-
-```
 sudo apt-get install git-core
 ```
 
