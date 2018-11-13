@@ -48,7 +48,7 @@ sudo apt-get install git-core
 Postcodes.io requires Node.js to run. 
 
 ```
-curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 ```
 
 ```
